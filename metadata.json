@@ -1,0 +1,6 @@
+{
+  "name": "世界之门",
+  "description": "AI 视觉小说 / 互动场景平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

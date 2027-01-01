@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+.playwright-cli/
+
+# Build output
+dist/
+build/
+coverage/
+server.js
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+.local/
+
+# Logs
+*.log
+*.log.*
+local-dev*
+*.err
+*.out
+*.pid
+
+# Temporary and generated output
+tmp/
+tmp-*
+/tmp_*
+output/
+diagnostics/
+diagnostics-shots/
+
+# Language caches
+__pycache__/
+*.py[cod]
+
+# Deployment archives and exported bundles
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.b64
+
+# Local Codex / research caches
+.agents/
+.backup/
+.codex-research/
+.codex-dialogue-ui-*.png
+local-app-preview.png
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large local tool installs and experiment environments (not source)
+experiments/blender-*/
+experiments/blender-*.zip
+experiments/_cache/
+experiments/wid3r-panorama/venv/
+experiments/wid3r-panorama/source/
+Ultralytics/
+.tmp-*
+archive/
+
+# Private working documents
+/docs/视频文案-第三期-*
+/docs/总任务顺序-20261102.md
+/世界之门-换电脑交接-20261114/
+
+/src/data/world.local.json
+/prepared.json
+/world.json
+.local-data/

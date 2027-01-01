@@ -1,0 +1,51 @@
+.character-animation-studio{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-size:14px;letter-spacing:0;color:#28352d;background:#f6f7f6;min-height:100dvh;display:flex;flex-direction:column}
+.character-animation-studio *{box-sizing:border-box;letter-spacing:0}
+.character-animation-studio button,.character-animation-studio select{font:inherit}
+.character-animation-studio button,.character-animation-studio a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;cursor:pointer;border:0;background:transparent;text-decoration:none}
+.character-animation-studio button:disabled{opacity:.45;cursor:default}
+.character-animation-studio button:focus-visible,.character-animation-studio select:focus-visible{outline:2px solid #a6364c;outline-offset:3px}
+.animation-heading{height:78px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #dce3de}
+.animation-heading span{font-size:11px;color:#758279}
+.animation-heading h1{font-size:20px;margin:5px 0 0;font-weight:600}
+.animation-heading button,.animation-heading a{height:38px;width:38px;border-radius:4px}
+.animation-heading button:hover,.animation-heading a:hover{background:#ecf0ed}
+.animation-layout{display:grid;grid-template-columns:248px minmax(0,1fr);flex:1;min-height:0}
+.animation-source{padding:20px;border-right:1px solid #dce3de;display:flex;flex-direction:column;gap:20px;background:#fff;min-width:0}
+.animation-selection{display:grid;gap:12px}
+.animation-selection label{display:grid;gap:6px;font-size:12px;color:#66786b}
+.animation-selection select{min-width:0;width:100%;height:34px;background:#fff;border:1px solid #cad6ce;border-radius:4px;padding:4px;color:#293c30}
+.animation-source figure{margin:0;min-height:140px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+.animation-source img{max-width:100%;height:220px;object-fit:contain}
+.animation-source figcaption{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.character-animation-studio .animation-upload{min-height:34px;border:1px solid #d5ded8;border-radius:4px;font-size:12px;margin-top:4px}
+.animation-task{border-top:1px solid #e1e7e3;padding-top:18px}
+.character-animation-studio .animation-generate{height:40px;width:100%;padding:4px 10px;background:#9d354a;color:#fff;border-radius:4px;font-size:13px}
+.animation-task-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.animation-task-tools button{min-width:30px;min-height:30px;font-size:12px}
+.animation-task p{font-size:12px;line-height:1.6;overflow-wrap:anywhere;margin:8px 0}
+.animation-task progress{width:100%;accent-color:#9d354a}
+.animation-duration{color:#7a857d}
+.animation-error{color:#a43246}
+.animation-result{min-width:0;min-height:730px;background:#eef2ef}
+.animation-result iframe{display:block;width:100%;height:100%;min-height:730px;border:0}
+.animation-empty{height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#698071;font-size:13px;padding:24px;text-align:center}
+.animation-spinner{animation:animation-studio-spin 1s linear infinite}
+.portable-animation-player{display:flex;flex-direction:column;min-width:0}
+.portable-animation-player canvas{width:100%;height:min(68dvh,760px);min-height:340px;display:block;touch-action:none}
+.portable-animation-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #d6ddd8}
+.portable-animation-controls button{width:36px;height:36px;border-radius:4px}
+.portable-animation-controls button[aria-pressed=true]{background:#ceded5;color:#173e2e}
+.portable-animation-controls select{background:#fff;border:1px solid #bbc8c0;padding:6px;border-radius:4px}
+.portable-animation-controls span{margin-left:auto;font-size:12px;color:#586d60}
+.portable-animation-settings{display:flex;flex-wrap:wrap;gap:12px 20px;padding:14px;border-top:1px solid #d6ddd8}
+.portable-animation-settings label{display:flex;align-items:center;gap:8px;font-size:12px}
+.portable-animation-settings input[type=range]{width:100px;accent-color:#9d354a}
+.portable-animation-settings output{width:32px}
+.animation-result:has(.portable-animation-player){min-height:0}
+@keyframes animation-studio-spin{to{transform:rotate(360deg)}}
+.character-animation-dialog{width:min(1480px,calc(100vw - 40px));max-width:none;height:calc(100dvh - 40px);max-height:none;padding:0;border:1px solid #b9c7bd;border-radius:6px;overflow:auto;color:#28352d}
+.character-animation-dialog::backdrop{background:rgba(16,24,20,.65)}
+.character-animation-dialog .character-animation-studio{min-height:100%}
+@media(max-width:800px){.animation-layout{grid-template-columns:206px minmax(0,1fr)}.animation-source{padding:14px}.animation-source img{height:190px}}
+@media(max-width:620px){.animation-heading{padding:0 16px;height:68px}.animation-layout{display:flex;flex-direction:column}.animation-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px;gap:16px;border-right:0;border-bottom:1px solid #dce3de}.animation-source img{height:180px}.animation-task{grid-column:1/-1}.animation-source figure{min-height:120px}.animation-task-tools{float:right;margin-top:4px}.animation-result,.animation-result iframe{min-height:970px}.animation-result iframe{height:970px}.animation-empty{min-height:360px}.animation-result:has(.animation-empty){min-height:360px}.character-animation-dialog{width:100vw;height:100dvh;border:0;border-radius:0}.character-animation-studio button,.character-animation-studio select{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.animation-spinner{animation:none}}

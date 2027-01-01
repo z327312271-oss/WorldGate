@@ -1,0 +1,26 @@
+.invitation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.invitation-controls button {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 0;
+  min-height: 38px;
+  min-width: 64px;
+  color: #d7d1c8;
+}
+.invitation-controls button:first-child {
+  color: #efd399;
+  text-align: left;
+}
+.invitation-controls button:hover {
+  color: #fff4dc;
+}
+.invitation-controls button:disabled {
+  opacity: 0.48;
+  cursor: wait;
+}

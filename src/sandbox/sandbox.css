@@ -1,0 +1,68 @@
+* { box-sizing: border-box; letter-spacing: 0; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #354744; background: #e4ecec; }
+button, input { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; opacity: .34; }
+button:focus-visible, input:focus-visible { outline: 2px solid #32776d; outline-offset: 4px; }
+button { color: inherit; border: 0; background: transparent; }
+[hidden] { display: none !important; }
+.sandbox-app, .sandbox-stage { position: absolute; inset: 0; }
+.sandbox-stage { touch-action: none; outline: none; }
+.sandbox-stage canvas { width: 100%; height: 100%; display: block; }
+.sandbox-header { position: absolute; top: 24px; left: 28px; right: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none; }
+.sandbox-heading { display: flex; gap: 13px; align-items: center; }
+.sandbox-heading h1 { font-size: 19px; font-weight: 600; margin: 0; }
+.sandbox-heading > span { font-size: 11px; padding-left: 13px; border-left: 1px solid #50685d45; color: #70817c; white-space: nowrap; }
+.sandbox-header-actions { display: flex; gap: 4px; pointer-events: auto; }
+.sandbox-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px; padding: 0; border-radius: 5px; }
+.sandbox-icon:hover:not(:disabled), .sandbox-icon[aria-pressed=true] { background: #ffffffb8; }
+.sandbox-count { position: absolute; top: 69px; left: 29px; display: flex; align-items: center; gap: 6px; color: #70817c; font-size: 12px; pointer-events: none; }
+.sandbox-count strong { font-size: 13px; font-weight: 500; color: #455b53; font-variant-numeric: tabular-nums; }
+.sandbox-count span { width: 16px; }
+.sandbox-view { position: absolute; right: 28px; top: 80px; display: flex; align-items: center; gap: 8px; }
+.sandbox-preview { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; border: 1px solid #728c812d; border-radius: 6px; background: #ffffff72; }
+.sandbox-preview[aria-pressed=true] { background: #335f55; color: #fff; }
+.sandbox-tools { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 8px; background: #f6faf5ed; border: 1px solid #ffffff; box-shadow: 0 8px 32px #49615c22, 0 2px 4px #3547440c; }
+.sandbox-tools > button:not(.sandbox-icon) { display: flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 17px; border-radius: 5px; font-size: 13px; }
+.sandbox-tools > button[aria-pressed=true] { background: #355f55; color: #fff; }
+.sandbox-tools > button:hover:not([aria-pressed=true]) { background: #dbe8e0; }
+.sandbox-tools .sandbox-icon { width: 46px; height: 46px; flex-basis: 46px; }
+.sandbox-divider { width: 1px; height: 24px; background: #50685d25; margin: 0 4px; }
+.sandbox-selection { position: absolute; left: 28px; bottom: 28px; width: 260px; padding: 10px 12px; border: 1px solid #fff; border-radius: 7px; background: #f8faf5df; box-shadow: 0 4px 20px #49615c16; }
+.sandbox-selection-row { display: flex; align-items: center; gap: 4px; min-width: 0; justify-content: space-between; }
+.sandbox-selection input { width: 100%; min-width: 0; height: 34px; color: #354744; border: 0; border-bottom: 1px solid #50685d25; background: none; font-size: 13px; padding: 0 2px; }
+.sandbox-swatches { display: flex; align-items: center; gap: 7px; padding: 8px 0; }
+.sandbox-swatches button { width: 20px; height: 20px; border-radius: 4px; padding: 0; border: 1px solid #52645c22; }
+.sandbox-swatches button[aria-pressed=true] { outline: 1px solid #4f776c; outline-offset: 3px; }
+.sandbox-elevation { display: flex; gap: 2px; align-items: center; }
+.sandbox-elevation .sandbox-icon { width: 27px; flex-basis: 27px; height: 30px; }
+.sandbox-elevation span { width: 46px; text-align: center; font-size: 11px; white-space: nowrap; }
+.sandbox-message { position: absolute; top: 126px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: min(480px, calc(100% - 32px)); padding: 8px 12px; font-size: 13px; border-radius: 5px; background: #fff9f4f5; color: #84564f; box-shadow: 0 3px 12px #49615c12; }
+.sandbox-message span { min-width: 0; overflow-wrap: anywhere; }
+.sandbox-anchors { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sandbox-anchors button { position: absolute; left: 0; top: 0; pointer-events: auto; touch-action: none; }
+.sandbox-region-name { padding: 4px 8px; font-size: 11px; max-width: 128px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 4px; background: #f7fbf6ba; color: #49635a; box-shadow: 0 2px 4px #6073670a; }
+.sandbox-region-name[aria-pressed=true] { background: #335f55; color: #fff; }
+.sandbox-slot { width: 32px; height: 32px; line-height: 28px; padding: 0; background: #f9fff7c4; border: 1px solid #91b4a6; color: #568f7e; font-size: 23px; border-radius: 6px; box-shadow: 0 4px 9px #536e641b; }
+.sandbox-slot:hover { background: #335f55; color: #fff; }
+.sandbox-height { width: 32px; height: 38px; border-radius: 5px; font-size: 24px; background: #edf8efa8; color: #286b5d; cursor: ns-resize; }
+@media (max-width: 1000px) {
+  .sandbox-selection { bottom: 103px; width: 250px; left: 16px; }
+}
+@media (max-width: 600px) {
+  .sandbox-header { left: 16px; right: 12px; top: 15px; gap: 8px; }
+  .sandbox-heading { gap: 8px; }
+  .sandbox-heading h1 { font-size: 16px; white-space: nowrap; }
+  .sandbox-heading > span { display: none; }
+  .sandbox-header-actions { gap: 0; }
+  .sandbox-count { top: 62px; left: 17px; }
+  .sandbox-view { right: 13px; top: 57px; gap: 2px; }
+  .sandbox-preview { font-size: 11px; padding: 6px 8px; gap: 6px; }
+  .sandbox-tools { bottom: 16px; max-width: calc(100% - 24px); gap: 2px; }
+  .sandbox-tools > button:not(.sandbox-icon) { padding: 0 10px; gap: 6px; font-size: 12px; height: 43px; white-space: nowrap; }
+  .sandbox-tools .sandbox-icon { width: 36px; height: 43px; flex-basis: 36px; }
+  .sandbox-selection { bottom: 85px; left: 16px; padding: 7px 10px; width: 242px; }
+  .sandbox-region-name { font-size: 10px; max-width: 98px; padding: 3px 5px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

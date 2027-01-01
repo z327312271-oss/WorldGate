@@ -1,0 +1,77 @@
+/* Scene markers (exits, characters, objects) — one family, G61 (supersedes the look in G42).
+   At rest: quiet and still. On aim: the same small card for everything ("名字 · 点击前往/说话/查看"). */
+.wg-mk-layer { position: absolute; inset: 0; pointer-events: none; z-index: 29; --mk-ink: #fbf5e7; --mk-soft: rgba(251, 245, 231, 0.72); }
+.wg-mk-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- exits on the ground: a warm glowing double-ring with one breathing arrow ---------- */
+.wg-mk { --s: 1; }
+.wg-mk path { vector-effect: non-scaling-stroke; }
+.wg-mk-under { fill: none; stroke: rgba(12, 10, 8, 0.32); stroke-width: calc(3.8px * var(--s)); stroke-linecap: round; stroke-linejoin: round; filter: blur(1.2px); }
+.wg-mk-ring-outer {
+  fill: none; stroke: rgba(245, 235, 214, 0.32); stroke-width: calc(1.1px * var(--s));
+  animation: wg-mk-halo 2.8s ease-in-out infinite;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+.wg-mk-ring {
+  fill: rgba(245, 235, 214, 0.1); stroke: rgba(245, 235, 214, 0.68); stroke-width: calc(1.6px * var(--s));
+  filter: drop-shadow(0 0 8px rgba(245, 235, 214, 0.42));
+  transition: stroke 0.25s ease, fill 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+.wg-mk-chev {
+  fill: none; stroke: rgba(251, 245, 231, 0.8); stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(1.9px * var(--s));
+  animation: wg-mk-nudge 2s ease-in-out infinite;
+  transition: stroke 0.25s ease;
+}
+.wg-mk[data-aimed="1"] .wg-mk-ring-outer { stroke: rgba(255, 248, 230, 0.65); stroke-width: calc(1.4px * var(--s)); }
+.wg-mk[data-aimed="1"] .wg-mk-ring {
+  stroke: rgba(255, 252, 244, 0.98); fill: rgba(245, 235, 214, 0.2); stroke-width: calc(2px * var(--s));
+  filter: drop-shadow(0 0 14px rgba(245, 235, 214, 0.72));
+}
+.wg-mk[data-aimed="1"] .wg-mk-chev { stroke: var(--mk-ink); animation: wg-mk-nudge 1.15s ease-in-out infinite; }
+@keyframes wg-mk-halo { 0%, 100% { opacity: 0.26; } 50% { opacity: 0.68; } }
+@keyframes wg-mk-nudge { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* ---------- the shared tag: a still dot at rest, a card on aim ---------- */
+.wg-mk-tag { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; }
+.wg-mk-tag-dot {
+  position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--mk-ink); opacity: 0.82;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.32), 0 1px 5px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.wg-mk-tag[data-dot="0"] .wg-mk-tag-dot { display: none; }
+.wg-mk-tag-card {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap;
+  padding: 0 2px 5px; border-bottom: 1px solid rgba(251, 245, 231, 0.55);
+  transform: translate(-50%, calc(-100% - 8px)) translateY(5px); opacity: 0;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7), 0 0 1px rgba(0, 0, 0, 0.9);
+}
+.wg-mk-tag[data-aimed="1"] .wg-mk-tag-dot { opacity: 0; transform: scale(0.6); }
+.wg-mk-tag[data-aimed="1"] .wg-mk-tag-card { opacity: 1; transform: translate(-50%, calc(-100% - 8px)); }
+.wg-mk-tag-icon { width: 13px; height: 13px; align-self: center; fill: none; stroke: var(--mk-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.wg-mk-tag-name { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif; font-size: 16px; letter-spacing: 0.14em; color: var(--mk-ink); }
+.wg-mk-tag-hint { font-size: 10.5px; letter-spacing: 0.22em; color: var(--mk-soft); }
+
+/* The same tag inside a regular hotspot button (objects, flat view, and anything without a figure mask). */
+.wg-hotspot-button.wg-hotspot-button--mark {
+  min-height: 0; width: 28px; height: 28px; padding: 0; margin: 0;
+  border: 0 !important; border-radius: 50%; background: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; opacity: 1 !important; filter: none !important; transform: none !important;
+  animation: none !important; display: block;
+}
+.wg-hotspot-button.wg-hotspot-button--mark::before,
+.wg-hotspot-button.wg-hotspot-button--mark::after { display: none !important; }
+.wg-hotspot-button--mark > .wg-mk-tag { left: 50%; top: 50%; }
+.wg-hotspot-button--mark:is(:hover, :focus-visible, [data-hotspot-aimed="true"]) .wg-mk-tag-dot { opacity: 0; transform: scale(0.6); }
+.wg-hotspot-button--mark:is(:hover, :focus-visible, [data-hotspot-aimed="true"]) .wg-mk-tag-card { opacity: 1; transform: translate(-50%, calc(-100% - 8px)); }
+
+/* Portraits standing on stage (followers, the person you are talking to) show the same card above the head. */
+.wg-stage-portrait-tag { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.wg-stage-portrait-tag .wg-mk-tag-dot { display: none; }
+[data-testid="stage-portrait-hit"]:hover .wg-stage-portrait-tag .wg-mk-tag-card,
+[data-testid="passing-portrait-hit"]:hover .wg-stage-portrait-tag .wg-mk-tag-card { opacity: 1; transform: translate(-50%, calc(-100% - 8px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-mk-chev { animation: none !important; }
+}

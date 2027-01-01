@@ -1,0 +1,80 @@
+:root {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #283e3a;
+  background: #e4ece9;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid #25796b; outline-offset: 3px; }
+.map-depth-lab { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+.map-depth-header {
+  display: flex; align-items: center; gap: 24px; padding: 15px 24px;
+  background: #f6faf8; border-bottom: 1px solid #cddbd5;
+}
+.map-depth-header h1 { margin: 0; font-size: 19px; font-weight: 600; }
+.map-depth-header p { margin: 3px 0 0; color: #6b8179; font-size: 12px; }
+.map-depth-status { margin-left: auto; color: #53766a; font-size: 12px; }
+.map-depth-summary {
+  display: flex; align-items: center; gap: 14px; padding: 9px 24px;
+  background: #eaf3ef; border-bottom: 1px solid #d3e0da; color: #5b746a; font-size: 12px;
+}
+.map-depth-summary strong { color: #2b6254; font-size: 13px; }
+.map-depth-summary span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-depth-summary em { margin-left: auto; color: #789087; font-style: normal; white-space: nowrap; }
+.map-depth-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; padding: 11px 24px;
+  background: #f6faf8; border-bottom: 1px solid #cddbd5; font-size: 13px;
+}
+.map-depth-gain { display: flex; align-items: center; gap: 12px; }
+.map-depth-gain input { width: 190px; accent-color: #277b6d; cursor: pointer; }
+.map-depth-gain output { width: 46px; color: #267262; font-weight: 700; font-variant-numeric: tabular-nums; }
+.map-depth-segment { display: inline-flex; padding: 3px; border-radius: 5px; background: #e0ebe6; }
+.map-depth-segment button {
+  min-height: 31px; padding: 5px 13px; border: 0; border-radius: 3px;
+  background: transparent; color: #5f786f; font-size: 13px; white-space: nowrap;
+}
+.map-depth-segment button[aria-pressed="true"] { background: #fff; color: #245c50; box-shadow: 0 1px 3px #28463d1c; }
+.map-depth-check { display: flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap; }
+.map-depth-check input { width: 16px; height: 16px; accent-color: #277b6d; }
+.map-depth-views { display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 0; }
+.map-depth-panel { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.map-depth-panel + .map-depth-panel { box-shadow: -1px 0 #c1d0ca; }
+.map-depth-panel h2 {
+  position: absolute; z-index: 1; top: 16px; left: 24px; display: flex; gap: 10px;
+  align-items: center; margin: 0; font-size: 13px; font-weight: 400; pointer-events: none;
+}
+.map-depth-panel h2 b { color: #267262; font-size: 19px; font-variant-numeric: tabular-nums; }
+.map-depth-stage { flex: 1; min-height: 0; overflow: hidden; }
+.map-depth-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.map-depth-stage canvas:active { cursor: grabbing; }
+.map-depth-footer {
+  display: flex; justify-content: center; gap: 12px; padding: 9px 20px;
+  background: #f6faf8; border-top: 1px solid #cddbd5;
+}
+.map-depth-icon {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid #c0d1c9; border-radius: 5px; background: #fff; color: #4b6a60;
+}
+@media (max-width: 700px) {
+  .map-depth-header { flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; }
+  .map-depth-header h1 { font-size: 16px; }
+  .map-depth-header p { font-size: 11px; }
+  .map-depth-status { width: 100%; margin-left: 0; font-size: 11px; }
+  .map-depth-summary { flex-wrap: wrap; gap: 5px 9px; padding: 8px 14px; }
+  .map-depth-summary span { width: 100%; order: 3; white-space: normal; }
+  .map-depth-summary em { margin-left: auto; }
+  .map-depth-controls { gap: 8px 13px; padding: 8px 14px; }
+  .map-depth-gain { width: 100%; gap: 9px; }
+  .map-depth-gain input { flex: 1; min-width: 50px; width: auto; }
+  .map-depth-gain output { width: 39px; text-align: right; }
+  .map-depth-segment button { padding: 4px 10px; }
+  .map-depth-views { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .map-depth-panel + .map-depth-panel { box-shadow: 0 -1px #c1d0ca; }
+  .map-depth-panel h2 { top: 9px; left: 14px; }
+  .map-depth-panel h2 b { font-size: 16px; }
+  .map-depth-footer { padding: 6px; }
+}

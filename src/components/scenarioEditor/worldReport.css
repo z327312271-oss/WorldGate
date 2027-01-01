@@ -1,0 +1,74 @@
+.world-report { display:flex; flex:1; flex-direction:column; min-height:0; min-width:0; color:#e7ebe8; background:#141917; letter-spacing:0; }
+.world-report button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:38px; padding:8px 12px; border:1px solid #46534d; border-radius:5px; font-size:13px; cursor:pointer; }
+.world-report button:hover:not(:disabled) { background:#2a3831; }
+.world-report button:disabled { opacity:.45; cursor:default; }
+.world-report button:focus-visible,.world-report textarea:focus-visible { outline:2px solid #90d3b1; outline-offset:2px; }
+.world-report .world-report__primary { background:#a6dbb8; border-color:#a6dbb8; color:#17281f; font-weight:600; }
+.world-report .world-report__primary:hover:not(:disabled) { background:#c1ebcc; }
+.world-report__bar { display:flex; justify-content:space-between; gap:12px; padding:12px 24px; border-bottom:1px solid #303b35; flex-shrink:0; font-size:13px; }
+.world-report__bar span { display:flex; align-items:center; gap:10px; }
+.world-report small { color:#a5b3aa; font-size:12px; }
+.world-report__body { display:flex; flex:1; min-height:0; overflow:hidden; }
+.world-report__paper { flex:1; min-width:0; overflow-y:auto; padding:28px max(22px,calc((100% - 1120px)/2)); overscroll-behavior:contain; }
+.world-report h1 { font-size:28px; font-weight:600; line-height:1.5; overflow-wrap:anywhere; }
+.world-report h2 { font-size:17px; font-weight:600; margin-bottom:14px; }
+.world-report h3 { font-size:14px; font-weight:600; margin-bottom:6px; }
+.world-report p { line-height:1.9; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.world-report__heading p { color:#a5b3aa; margin:8px 0 20px; }
+.world-report__illustration { margin:0 0 30px; }
+.world-report__illustration>img { display:block; width:100%; max-height:420px; object-fit:contain; background:#0e1210; }
+.world-report__image-missing { display:flex; min-height:180px; gap:12px; align-items:center; justify-content:center; color:#899c90; background:#1c2821; }
+.world-report figcaption { display:flex; justify-content:space-between; align-items:center; margin-top:7px; color:#a5b3aa; font-size:12px; }
+.world-report figcaption button { min-height:30px; padding:4px 8px; border:0; }
+.world-report section { padding:0 0 24px; margin-bottom:24px; border-bottom:1px solid #303b35; }
+.world-report__start { margin-top:12px; color:#9dd5c5; }
+.world-report__map-section > p { color:#a5b3aa; margin:-6px 0 14px; }
+.world-report__map-preview { height:min(58vh,520px); min-height:340px; overflow:hidden; border:1px solid #34443b; background:#0d120f; }
+.world-report__space + .world-report__space { margin-top:22px; }
+.world-report__map-scroll { max-width:100%; overflow-x:auto; padding:8px 0 18px; }
+.world-report__map { display:grid; grid-auto-rows:80px; gap:5px; width:max-content; }
+.world-report__map>div { display:flex; align-items:center; justify-content:center; text-align:center; padding:8px; font-size:13px; background:#3c4d51; border-bottom:6px solid #25383c; overflow-wrap:anywhere; }
+.world-report__map>div:nth-child(even) { background:#4b464e; border-color:#332d39; }
+.world-report__map>div.is-start { outline:1px solid #b1d8a0; outline-offset:-1px; }
+.world-report__region,.world-report__person { margin:16px 0; }
+.world-report__places { color:#b5cbdf; }
+.world-report__person h3 small { margin-left:12px; font-weight:400; }
+.world-report dl { display:grid; grid-template-columns:40px minmax(0,1fr); gap:8px 12px; font-size:13px; line-height:1.8; }
+.world-report dt { color:#a5b3aa; }
+.world-report details { margin-bottom:24px; }
+.world-report summary { cursor:pointer; font-size:13px; color:#b5cbdf; margin-bottom:12px; }
+.world-report__discussion { flex:0 0 310px; min-width:0; min-height:0; border-left:1px solid #303b35; display:flex; flex-direction:column; background:#101613; padding:18px; }
+.world-report__discussion h2 { display:flex; align-items:center; gap:8px; font-size:14px; }
+.world-report__messages { flex:1; min-height:80px; overflow:auto; }
+.world-report__messages p { font-size:13px; padding:12px 0 16px; }
+.world-report__messages small { display:block; color:#8da4b7; margin-bottom:5px; }
+.world-report__messages .is-user { border-left:2px solid #6aa286; padding-left:12px; }
+.world-report__messages .is-user small { color:#a6dbb8; }
+.world-report textarea { display:block; width:100%; border:1px solid #46534d; background:#0e1410; padding:12px; border-radius:5px; resize:vertical; min-height:112px; font-size:14px; line-height:1.8; }
+.world-report__discussion form button { margin-top:8px; width:100%; }
+.world-report__footer { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid #46534d; padding:14px 24px; background:#1b241f; flex-shrink:0; }
+.world-report__footer>div { min-width:0; font-size:13px; }
+.world-report__footer small { display:block; margin-top:4px; line-height:1.7; }
+.world-report__footer>button { flex-shrink:0; }
+.world-report__idea { max-width:680px; margin:32px auto; }
+.world-report__idea label { display:block; margin:28px 0 10px; font-size:14px; }
+.world-report__idea textarea { min-height:190px; }
+.world-report__idea>small { display:block; margin-top:16px; }
+.world-report__reference { display:flex; align-items:center; gap:12px; margin:14px 0 28px; }
+.world-report__reference img { width:100px; height:76px; object-fit:contain; }
+.world-report .world-report__error { padding:10px 24px; color:#fac2b6; background:#402720; font-size:13px; max-height:110px; overflow:auto; flex-shrink:0; }
+.world-report .world-report__progress { display:flex; align-items:center; gap:9px; padding:10px 24px; color:#b9dfc5; background:#203329; font-size:13px; flex-shrink:0; }
+.world-report .world-report__chat-toggle { display:none; }
+@media(max-width:800px) {
+  .world-report__paper { padding:20px 18px; }
+  .world-report h1 { font-size:23px; }
+  .world-report__discussion { display:none; }
+  .world-report .world-report__chat-toggle { display:inline-flex; min-height:30px; padding:4px; border:0; }
+  .world-report__discussion h2 button { margin-left:auto; }
+  .world-report__body--chat .world-report__paper { display:none; }
+  .world-report__body--chat .world-report__discussion { display:flex; flex:1; border:0; }
+  .world-report__bar { padding:10px 18px; }
+  .world-report__footer { flex-wrap:wrap; gap:10px; padding:12px 18px; }
+  .world-report__footer>button { width:100%; }
+  .world-report__idea { margin:16px auto; }
+}

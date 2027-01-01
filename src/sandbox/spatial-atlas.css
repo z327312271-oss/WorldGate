@@ -1,0 +1,57 @@
+* { box-sizing: border-box; letter-spacing: 0; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #071214; color: #edf1dc; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; background: none; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid #e8c96f; outline-offset: 3px; }
+.atlas-app, .atlas-stage, .atlas-vignette { position: absolute; inset: 0; }
+.atlas-stage { touch-action: none; }
+.atlas-stage canvas { display: block; width: 100%; height: 100%; }
+.atlas-vignette { pointer-events: none; box-shadow: inset 0 0 160px #020809, inset 0 -120px 180px #020809; }
+.atlas-header { position: absolute; top: 26px; left: 32px; right: 34px; display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+.atlas-title { display: flex; gap: 12px; align-items: flex-start; }
+.atlas-mark { display: grid; place-items: center; width: 36px; height: 36px; color: #071214; background: #e6c96d; border-radius: 8px; box-shadow: 0 0 26px #e6c96d45; }
+.atlas-title h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .04em; }
+.atlas-title p { margin: 6px 0 0; color: #9fb2a8; font-size: 12px; }
+.atlas-header-status { display: flex; gap: 8px; align-items: center; color: #9fb2a8; font-size: 11px; }
+.atlas-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #7fd2ae; box-shadow: 0 0 12px #7fd2ae; }
+.atlas-legend { position: absolute; left: 34px; top: 150px; width: 270px; pointer-events: none; }
+.atlas-eyebrow { display: flex; gap: 7px; align-items: center; color: #e6c96d; font-size: 11px; letter-spacing: .05em; }
+.atlas-legend h2 { margin: 18px 0 12px; font-size: 31px; line-height: 1.27; font-weight: 500; letter-spacing: .02em; }
+.atlas-legend h2 em { color: #80beb0; font-style: normal; }
+.atlas-legend p { margin: 0; color: #9aaba0; font-size: 12px; line-height: 1.8; }
+.atlas-metrics { display: flex; gap: 18px; margin-top: 27px; }
+.atlas-metrics div { display: flex; flex-direction: column; gap: 4px; }
+.atlas-metrics b { color: #ebd17d; font-size: 21px; font-weight: 500; }
+.atlas-metrics span { color: #80928b; font-size: 10px; }
+.atlas-controls { position: absolute; right: 30px; top: 145px; width: 196px; padding: 12px; border: 1px solid #456258; background: #0b1c1dcc; box-shadow: 0 16px 50px #01070768; backdrop-filter: blur(12px); }
+.atlas-control-heading { display: flex; gap: 7px; align-items: center; margin-bottom: 7px; color: #e6c96d; font-size: 11px; }
+.atlas-controls button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0 8px; color: #9fb2a8; text-align: left; font-size: 12px; border-left: 2px solid transparent; }
+.atlas-controls button:hover, .atlas-controls button.active { color: #f1efd9; background: #1b3534; border-left-color: #e6c96d; }
+.atlas-swatch { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #8bc29b; }
+.atlas-swatch.overview { background: #e6c96d; }
+.atlas-swatch.mountain { background: #e2bb65; }.atlas-swatch.sky { background: #9ad1e1; }.atlas-swatch.underground { background: #b86d5c; }.atlas-swatch.afterlife { background: #b889c2; }
+.atlas-control-foot { display: flex; gap: 7px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #45625866; color: #6f877d; font-size: 10px; }
+.atlas-inspector { position: absolute; right: 30px; bottom: 84px; width: 286px; max-height: 42vh; overflow: auto; padding: 15px 16px; border: 1px solid #456258; background: #0b1c1dd9; box-shadow: 0 16px 50px #01070768; backdrop-filter: blur(12px); }
+.atlas-inspector-kicker { color: #e6c96d; font-size: 10px; letter-spacing: .06em; }
+.atlas-inspector h3 { margin: 7px 0 2px; color: #f1efd9; font-size: 20px; font-weight: 500; }
+.atlas-inspector p { margin: 0; color: #a9bbb0; font-size: 11px; line-height: 1.65; }
+.atlas-inspector-subtitle { color: #80beb0 !important; }
+.atlas-inspector-section { margin-top: 14px; }
+.atlas-inspector-section > span { display: block; margin-bottom: 7px; color: #d5c783; font-size: 10px; }
+.atlas-scene-list, .atlas-link-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.atlas-scene-list span, .atlas-link-list span { padding: 4px 6px; color: #b9c9be; font-size: 10px; line-height: 1.35; background: #17302e; border: 1px solid #35524a; }
+.atlas-link-list { display: grid; gap: 4px; }
+.atlas-link-list span { display: block; width: 100%; }
+.atlas-inspector-note { margin-top: 14px; padding-top: 10px; border-top: 1px solid #45625866; color: #718980; font-size: 10px; line-height: 1.6; }
+.atlas-bottom { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 6px; background: #0c1b1bd9; border: 1px solid #456258; box-shadow: 0 12px 38px #01070770; backdrop-filter: blur(10px); }
+.atlas-bottom button { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; color: #bdd0c1; font-size: 11px; }
+.atlas-bottom button:hover, .atlas-bottom button[aria-pressed=true] { color: #071214; background: #e6c96d; }
+.atlas-bottom span { padding: 0 9px; color: #6f877d; font-size: 10px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .atlas-header { top: 16px; left: 17px; right: 17px; }
+  .atlas-title h1 { font-size: 16px; }.atlas-title p { display: none; }.atlas-header-status { font-size: 10px; }.atlas-header-status span { display: none; }
+  .atlas-legend { left: 18px; top: 92px; width: 210px; }.atlas-legend h2 { margin: 12px 0 8px; font-size: 23px; }.atlas-legend p { font-size: 10px; line-height: 1.6; }.atlas-metrics { margin-top: 14px; gap: 12px; }.atlas-metrics b { font-size: 17px; }
+  .atlas-controls { top: auto; right: 12px; bottom: 85px; width: 170px; padding: 8px; }.atlas-controls button { min-height: 29px; font-size: 10px; }.atlas-control-foot { margin-top: 5px; padding-top: 5px; }
+  .atlas-inspector { left: 12px; right: 12px; bottom: 255px; width: auto; max-height: 25vh; padding: 10px 12px; }.atlas-inspector h3 { font-size: 16px; }.atlas-inspector-section { margin-top: 9px; }.atlas-inspector-note { margin-top: 9px; padding-top: 7px; }
+  .atlas-bottom { left: 12px; right: 12px; bottom: 13px; transform: none; justify-content: space-between; }.atlas-bottom button { padding: 0 7px; font-size: 10px; }.atlas-bottom span { display: none; }
+}

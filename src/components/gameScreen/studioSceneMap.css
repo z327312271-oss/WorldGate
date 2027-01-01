@@ -1,0 +1,11 @@
+.wg-studio-scene-map { position:absolute; inset:0; overflow:hidden; z-index:2; pointer-events:none; }
+.wg-studio-scene-map svg { position:absolute; inset:0; width:100%; height:100%; }
+.wg-studio-scene-map line { stroke:#356255; stroke-width:2; filter:drop-shadow(0 1px 1px #fff9); }
+.wg-studio-scene-map button { position:absolute; top:0; left:0; pointer-events:auto; touch-action:none; cursor:grab; max-width:145px; padding:5px 9px; border-radius:6px; border:1px solid #677d70; background:#fcfbef; color:#193c32; font-size:14px; line-height:1.25; box-shadow:0 2px 6px #14272045; }
+.wg-studio-scene-map button[data-state="drawn"] { background:#16241f; color:#fff; border:1.5px solid #6fe0b0; box-shadow:0 0 0 3px #6fe0b033, 0 2px 6px #14272045; }
+.wg-studio-scene-map button[data-state="drawn"]::before { content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#6fe0b0; vertical-align:1px; }
+.wg-studio-scene-map button[data-state="waiting"] { background:#ffffffc8; color:#5b6661; border:1.5px dashed #8a958f; }
+.wg-studio-scene-map button:hover,.wg-studio-scene-map button:focus-visible,.wg-studio-scene-map button[aria-pressed="true"] { background:#274f42; color:#fff7dd; border-color:#f2d58a; }
+
+.wg-layered-map-stage:has(.wg-studio-scene-map) .wg-studio-name[data-selected='true'] { visibility:hidden; }
+.wg-studio-scene-empty { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#25483c; background:#fffbea; border-radius:5px; padding:5px 9px; }
